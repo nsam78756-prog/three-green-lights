@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <title>Aurora GPU Pod · Cross-Origin Commitment RPC Bridge</title>
+  </head>
+  <body>
+    <script type="module">
+      import { AuroraProvider } from "../script.js";
+
+      const ALLOWED_CALLERS = new Set(["http://localhost:8090"]);
+
+      window.addEventListener("message", (event) => {
+        if (!ALLOWED_CALLERS.has(event.origin)) return;
+        const msg = event.data;
+        if (!msg || typeof msg !== "object" || msg.type !== "commitment_query") return;
+        try {
+          const envelope = AuroraProvider.queryCommitmentEnvelope({
+            request_id: msg.request_id,
+            window_id: msg.window_id,
+            jobs: msg.jobs,
+          });
+          event.source?.postMessage(
+            { type: "commitment_response", request_id: msg.request_id, ok: true, envelope },
+            event.origin
+          );
+        } catch (err) {
+          event.source?.postMessage(
+            {
+              type: "commitment_response",
+              request_id: msg.request_id,
+              ok: false,
+              error: err instanceof Error ? err.message : String(err),
+            },
+            event.origin
+          );
+        }
+      });
+
+      if (window.parent && window.parent !== window) {
+        for (const origin of ALLOWED_CALLERS) {
+          window.parent.postMessage({ type: "commitment_bridge_ready", provider_id: "aurora-pod" }, origin);
+        }
+      }
+    </script>
+  </body>
+</html>

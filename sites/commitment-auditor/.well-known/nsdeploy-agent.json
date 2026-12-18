@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "commitment_auditor",
+  "front_man": "commitment_auditor_assistant",
+  "available": false,
+  "reason": "Static Open Agentic Web showcase; all matching, Hall witness extraction, and independent verification execute natively in the browser."
+}

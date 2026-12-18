@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Standalone third-party proof verifier for Three Green Lights, Two GPUs. Imports zero solver code — verifies exported JSON proof bundles independently in the browser.">
+    <title>Standalone Proof Verifier · Three Green Lights, Two GPUs</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"><span>Three Green Lights, <em class="brand-accent">Two GPUs</em></span></a>
+      <nav aria-label="Verifier navigation">
+        <a href="./">← Back to Auditor</a>
+        <a href="#tamper">Tamper Lab</a>
+        <a href="#results">Verification Report</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Solver-Independent Third-Party Verifier · Zero Import of matcher.mjs</p>
+        <h1>Verify Any Proof Bundle <span class="accent-crimson">Independently</span></h1>
+        <p class="lead">
+          This page loads <strong>only</strong> <code>core/verifier.mjs</code> and <code>core/schema.mjs</code> — it never imports <code>matcher.mjs</code>.
+          Paste or upload any JSON proof bundle exported from the Auditor (or load your latest local bundle), ignore any advisory verdict field, and independently re-verify every matching edge, Hall witness neighborhood, Kőnig vertex cover bound, or fail-closed refusal code.
+        </p>
+
+        <div id="verify-banner" class="verdict-banner state-feasible" role="status" aria-live="polite">
+          <div class="verdict-left">
+            <div class="verdict-kicker" id="verify-kicker">STANDALONE VERIFIER READY</div>
+            <div class="verdict-title" id="verify-title">LOAD OR PASTE A PROOF BUNDLE</div>
+            <p class="verdict-subtitle" id="verify-subtitle">Every check runs locally in your browser from the raw checksummed snapshots.</p>
+          </div>
+          <div class="verdict-right">
+            <div id="verify-seal" class="verifier-seal seal-pass">
+              <span class="seal-label">INDEPENDENT CHECK</span>
+              <strong id="verify-seal-text">READY</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="evidence-grid">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>1. Proof Bundle JSON Input</h2>
+              <p class="muted">Expects <code>{ "input": { jobs, providerSnapshots, expectedVersions, nowIso }, "claimedResult": ... }</code>.</p>
+            </div>
+            <div class="btn-row">
+              <button id="btn-load-latest" type="button" class="btn-primary">Load Latest Auditor Bundle</button>
+              <label class="btn-outline" style="display:inline-flex;align-items:center;cursor:pointer;">
+                Upload .json
+                <input id="file-upload" type="file" accept="application/json,.json" hidden>
+              </label>
+            </div>
+          </div>
+          <textarea id="bundle-input" class="code-box" style="width:100%;min-height:360px;resize:vertical;border:1px solid var(--line-strong);" spellcheck="false" aria-label="Proof bundle JSON"></textarea>
+          <div class="card-actions">
+            <button id="btn-run-verify" type="button" class="btn-primary">Verify Proof Independently</button>
+            <button id="btn-load-paradox" type="button" class="btn-outline">Sample: 3 Green / 2 GPUs</button>
+            <button id="btn-load-feasible" type="button" class="btn-outline">Sample: Feasible</button>
+            <button id="btn-load-fault" type="button" class="btn-outline">Sample: Auth Revoked</button>
+          </div>
+        </article>
+
+        <article class="card" id="results">
+          <div class="card-head">
+            <div>
+              <h2>2. Independent Verification Report</h2>
+              <p class="muted">Recomputed strictly from <code>input</code> and <code>claimedResult</code>; exported <code>advisory_verifier_output</code> is ignored.</p>
+            </div>
+          </div>
+          <ul id="verify-checks" class="check-list"></ul>
+
+          <div id="tamper" class="redteam-box" style="margin-top:16px;">
+            <div class="redteam-title">3. One-Click Tamper Lab (Prove the Verifier Catches Lies)</div>
+            <p class="muted small">Mutate the JSON on the left by 1 change and immediately re-verify:</p>
+            <div class="btn-row" style="margin-top:8px;">
+              <button id="tamper-duplicate-gpu" type="button" class="btn-danger">Reuse 1 GPU Twice</button>
+              <button id="tamper-digest" type="button" class="btn-danger">Flip 1 Digest Byte</button>
+              <button id="tamper-hall" type="button" class="btn-danger">Omit 1 Hall Neighbor</button>
+              <button id="tamper-force-feasible" type="button" class="btn-danger">Force Feasible Claim</button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      Standalone Proof Verifier · Zero Solver Code Imported · Part of Three Green Lights, Two GPUs
+    </footer>
+
+    <script type="module">
+      // Strictly NO import of matcher.mjs — proves third-party verification needs zero solver code.
+      import { verifyCommitmentResult } from "./core/verifier.mjs";
+      import { createDemoScenario, createFaultScenario } from "./core/fixtures.mjs";
+
+      const LATEST_BUNDLE_KEY = "commitment_auditor_latest_bundle_v1";
+      const textarea = document.querySelector("#bundle-input");
+      const checksList = document.querySelector("#verify-checks");
+      const banner = document.querySelector("#verify-banner");
+      const kicker = document.querySelector("#verify-kicker");
+      const title = document.querySelector("#verify-title");
+      const subtitle = document.querySelector("#verify-subtitle");
+      const seal = document.querySelector("#verify-seal");
+      const sealText = document.querySelector("#verify-seal-text");
+
+      function makeSampleBundle(kind) {
+        if (kind === "feasible") {
+          const input = createDemoScenario("relaxed");
+          const edges = [
+            { job_id: "job-kernel-bench", slot_id: "aurora::tok-a2" },
+            { job_id: "job-rlhf-rollout", slot_id: "aurora::tok-a1" },
+            { job_id: "job-vision-eval", slot_id: "boreal::tok-b1" },
+          ];
+          const assignment = Object.fromEntries(edges.map((e) => [e.job_id, e.slot_id]));
+          // Use a valid pre-computed proof without importing matcher.mjs
+          return {
+            protocol: "three-green-lights/v1",
+            scenario_id: "sample_feasible",
+            input,
+            claimedResult: {
+              status: "FEASIBLE",
+              max_matching_size: 3,
+              individual_green_lights: { "job-kernel-bench": true, "job-rlhf-rollout": true, "job-vision-eval": true },
+              graph: {
+                job_ids: ["job-kernel-bench", "job-rlhf-rollout", "job-vision-eval"],
+                slot_ids: ["aurora::tok-a1", "aurora::tok-a2", "boreal::tok-b1"],
+                adjacency: {
+                  "job-kernel-bench": ["aurora::tok-a1", "aurora::tok-a2", "boreal::tok-b1"],
+                  "job-rlhf-rollout": ["aurora::tok-a1", "boreal::tok-b1"],
+                  "job-vision-eval": ["aurora::tok-a1", "boreal::tok-b1"],
+                },
+              },
+              audit_meta: buildAuditMeta(input),
+              assignment,
+              assignment_list: edges,
+              reassignment_diff: { kept: [], moved: [], newly_assigned: edges, churn_count: 0 },
+              proof: { kind: "MATCHING", edges },
+            },
+          };
+        }
+        if (kind === "fault") {
+          const input = createFaultScenario("auth_revoked");
+          return {
+            protocol: "three-green-lights/v1",
+            scenario_id: "sample_fault_auth_revoked",
+            input,
+            claimedResult: {
+              status: "CANNOT_CONFIRM",
+              reasons: [{ code: "AUTH_REVOKED", provider_id: "boreal", detail: 'auth_status is "revoked".' }],
+              individual_green_lights: {},
+              audit_meta: buildAuditMeta(input),
+            },
+          };
+        }
+        const input = createDemoScenario("base");
+        return {
+          protocol: "three-green-lights/v1",
+          scenario_id: "sample_paradox_3_green_2_gpus",
+          input,
+          claimedResult: {
+            status: "INFEASIBLE",
+            max_matching_size: 2,
+            individual_green_lights: { "job-kernel-bench": true, "job-rlhf-rollout": true, "job-vision-eval": true },
+            graph: {
+              job_ids: ["job-kernel-bench", "job-rlhf-rollout", "job-vision-eval"],
+              slot_ids: ["aurora::tok-a1", "boreal::tok-b1"],
+              adjacency: {
+                "job-kernel-bench": ["aurora::tok-a1", "boreal::tok-b1"],
+                "job-rlhf-rollout": ["aurora::tok-a1", "boreal::tok-b1"],
+                "job-vision-eval": ["aurora::tok-a1", "boreal::tok-b1"],
+              },
+            },
+            audit_meta: buildAuditMeta(input),
+            partial_assignment: { "job-kernel-bench": "aurora::tok-a1", "job-rlhf-rollout": "boreal::tok-b1" },
+            hall_witness: {
+              job_ids: ["job-kernel-bench", "job-rlhf-rollout", "job-vision-eval"],
+              neighbor_slot_ids: ["aurora::tok-a1", "boreal::tok-b1"],
+              deficiency: 1,
+              human_summary: "3 Jobs vs 2 Eligible GPUs in these snapshots (short by 1).",
+            },
+            proof: {
+              kind: "HALL_WITNESS",
+              job_ids: ["job-kernel-bench", "job-rlhf-rollout", "job-vision-eval"],
+              neighbor_slot_ids: ["aurora::tok-a1", "boreal::tok-b1"],
+              deficiency: 1,
+              vertex_cover: { job_ids: [], slot_ids: ["aurora::tok-a1", "boreal::tok-b1"] },
+            },
+          },
+        };
+      }
+
+      // Import only schema's computeSnapshotDigest / validateCommitmentInputs for clean sample construction
+      import { validateCommitmentInputs } from "./core/schema.mjs";
+      function buildAuditMeta(input) {
+        return validateCommitmentInputs(input).audit_meta;
+      }
+
+      function renderResult(ver, errorMsg = null) {
+        checksList.innerHTML = "";
+        if (errorMsg) {
+          banner.className = "verdict-banner state-infeasible";
+          kicker.textContent = "PARSE / FORMAT ERROR";
+          title.textContent = "INVALID PROOF BUNDLE JSON";
+          subtitle.textContent = errorMsg;
+          seal.className = "verifier-seal seal-fail";
+          sealText.textContent = "INVALID INPUT";
+          return;
+        }
+        if (ver.verified) {
+          banner.className = "verdict-banner state-feasible";
+          kicker.textContent = `VERDICT CHECKED: ${ver.verdict_checked}`;
+          title.textContent = `PROOF INDEPENDENTLY VERIFIED (${ver.checks.length}/${ver.checks.length} CHECKS)`;
+          subtitle.textContent = "All raw snapshot checksums, preconditions, and mathematical proof bounds passed without calling matcher.mjs.";
+          seal.className = "verifier-seal seal-pass";
+          sealText.textContent = `VERIFIED (${ver.checks.length}/${ver.checks.length})`;
+        } else {
+          banner.className = "verdict-banner state-infeasible";
+          kicker.textContent = `VERDICT CHECKED: ${ver.verdict_checked ?? "UNKNOWN"}`;
+          title.textContent = `VERIFICATION FAILED — ${ver.errors.length} VIOLATION${ver.errors.length === 1 ? "" : "S"} CAUGHT`;
+          subtitle.textContent = ver.errors[0] || "Claim does not match raw snapshot evidence.";
+          seal.className = "verifier-seal seal-fail";
+          sealText.textContent = "REJECTED · TAMPER / LIE";
+        }
+
+        for (const chk of ver.checks) {
+          const li = document.createElement("li");
+          li.className = chk.ok ? "chk-pass" : "chk-fail";
+          const icon = document.createElement("span");
+          icon.className = "chk-icon";
+          icon.textContent = chk.ok ? "✓" : "✗";
+          const body = document.createElement("div");
+          const strong = document.createElement("strong");
+          strong.textContent = chk.id;
+          body.append(strong, document.createTextNode(" — " + chk.detail));
+          li.append(icon, body);
+          checksList.append(li);
+        }
+      }
+
+      function verifyCurrentText() {
+        try {
+          const parsed = JSON.parse(textarea.value);
+          if (!parsed || typeof parsed !== "object" || !parsed.input || !parsed.claimedResult) {
+            renderResult(null, 'JSON must contain top-level "input" and "claimedResult" objects.');
+            return;
+          }
+          // Explicitly ignore any advisory_verifier_output field inside the uploaded JSON!
+          const ver = verifyCommitmentResult({
+            ...parsed.input,
+            claimedResult: parsed.claimedResult,
+          });
+          renderResult(ver);
+        } catch (err) {
+          renderResult(null, err instanceof Error ? err.message : String(err));
+        }
+      }
+
+      function loadLatestOrDefault() {
+        try {
+          const saved = localStorage.getItem(LATEST_BUNDLE_KEY);
+          if (saved) {
+            textarea.value = saved;
+            verifyCurrentText();
+            return;
+          }
+        } catch {
+          // ignore
+        }
+        textarea.value = JSON.stringify(makeSampleBundle("paradox"), null, 2);
+        verifyCurrentText();
+      }
+
+      function mutateAndVerify(mutator) {
+        try {
+          const parsed = JSON.parse(textarea.value);
+          mutator(parsed);
+          textarea.value = JSON.stringify(parsed, null, 2);
+          verifyCurrentText();
+        } catch (err) {
+          renderResult(null, err instanceof Error ? err.message : String(err));
+        }
+      }
+
+      document.querySelector("#btn-run-verify").addEventListener("click", verifyCurrentText);
+      document.querySelector("#btn-load-latest").addEventListener("click", loadLatestOrDefault);
+      document.querySelector("#btn-load-paradox").addEventListener("click", () => {
+        textarea.value = JSON.stringify(makeSampleBundle("paradox"), null, 2);
+        verifyCurrentText();
+      });
+      document.querySelector("#btn-load-feasible").addEventListener("click", () => {
+        textarea.value = JSON.stringify(makeSampleBundle("feasible"), null, 2);
+        verifyCurrentText();
+      });
+      document.querySelector("#btn-load-fault").addEventListener("click", () => {
+        textarea.value = JSON.stringify(makeSampleBundle("fault"), null, 2);
+        verifyCurrentText();
+      });
+
+      document.querySelector("#file-upload").addEventListener("change", async (evt) => {
+        const file = evt.target.files?.[0];
+        if (!file) return;
+        textarea.value = await file.text();
+        verifyCurrentText();
+      });
+
+      document.querySelector("#tamper-duplicate-gpu").addEventListener("click", () => {
+        mutateAndVerify((b) => {
+          const jobs = b.input.jobs.map((j) => j.job_id);
+          const firstSlot = b.claimedResult?.graph?.slot_ids?.[0] || "aurora::tok-a1";
+          const fakeAssign = Object.fromEntries(jobs.map((j) => [j, firstSlot]));
+          const fakeEdges = jobs.map((j) => ({ job_id: j, slot_id: firstSlot }));
+          b.claimedResult = {
+            ...b.claimedResult,
+            status: "FEASIBLE",
+            max_matching_size: jobs.length,
+            assignment: fakeAssign,
+            assignment_list: fakeEdges,
+            reassignment_diff: { kept: [], moved: [], newly_assigned: fakeEdges, churn_count: 0 },
+            proof: { kind: "MATCHING", edges: fakeEdges },
+          };
+          delete b.claimedResult.hall_witness;
+          delete b.claimedResult.partial_assignment;
+        });
+      });
+
+      document.querySelector("#tamper-digest").addEventListener("click", () => {
+        mutateAndVerify((b) => {
+          const snap = b.input?.providerSnapshots?.[0];
+          if (snap?.integrity?.digest) {
+            const c = snap.integrity.digest[0] === "0" ? "f" : "0";
+            snap.integrity.digest = c + snap.integrity.digest.slice(1);
+          }
+        });
+      });
+
+      document.querySelector("#tamper-hall").addEventListener("click", () => {
+        mutateAndVerify((b) => {
+          if (b.claimedResult?.hall_witness?.neighbor_slot_ids?.length > 0) {
+            b.claimedResult.hall_witness.neighbor_slot_ids = b.claimedResult.hall_witness.neighbor_slot_ids.slice(0, -1);
+          }
+        });
+      });
+
+      document.querySelector("#tamper-force-feasible").addEventListener("click", () => {
+        mutateAndVerify((b) => {
+          b.claimedResult.status = "FEASIBLE";
+        });
+      });
+
+      loadLatestOrDefault();
+    </script>
+  </body>
+</html>

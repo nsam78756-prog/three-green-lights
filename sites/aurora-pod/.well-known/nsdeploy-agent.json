@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "aurora_pod",
+  "front_man": "aurora_pod_assistant",
+  "available": false,
+  "reason": "Static Open Agentic Web site; browser runtime and origin-checked action bridge handle calls."
+}

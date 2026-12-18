@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Three Green Lights, Two GPUs: Verifiable Cross-Site Resource Commitment on the Open Agentic Web with live cross-origin provider bridges, bipartite matching, Hall conflict witnesses, and an independent verifier.">
+    <title>Three Green Lights, Two GPUs · Verifiable Cross-Site Commitments</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#"><span>Three Green Lights, <em class="brand-accent">Two GPUs</em></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#paradox">Live Auditor</a>
+        <a href="#scenarios">Offline Replay Lab</a>
+        <a href="#evidence">Proof Bundle</a>
+        <a href="verify.html">Verifier ↗</a>
+        <a href="#assistant">Agentic Chat</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-top">
+          <p class="eyebrow">Open Agentic Web · Verifiable Cross-Site Resource Commitment</p>
+          <div class="peer-strip" aria-label="Independent provider origins">
+            <a id="peer-aurora" class="peer-chip" href="http://localhost:8091/" target="_blank" rel="noopener">
+              <span class="dot"></span> Aurora GPU Pod (localhost:8091)
+            </a>
+            <a id="peer-boreal" class="peer-chip" href="http://localhost:8092/" target="_blank" rel="noopener">
+              <span class="dot"></span> Boreal Compute Grid (localhost:8092)
+            </a>
+          </div>
+        </div>
+
+        <h1>Three Green Lights. <span class="accent-crimson">Two GPUs.</span></h1>
+        <p class="lead">
+          Ask two independent compute providers one job at a time and every job can return a <strong>green light</strong>.
+          Only a joint cross-site commitment audit reveals that all three jobs share just two eligible GPUs —
+          backed by a browser-native bipartite matcher, an independently checkable <strong>Hall conflict witness</strong>,
+          a dual Kőnig vertex cover, and a fail-closed verifier.
+        </p>
+
+        <!-- Explicit Mode Separation Bar (Live Cross-Origin vs Offline Replay Lab) -->
+        <div class="mode-bar">
+          <div class="mode-left">
+            <span id="mode-badge" class="mode-badge mode-live">LIVE CROSS-ORIGIN PROVIDERS</span>
+            <span id="mode-detail" class="muted small">Querying live provider bridges on localhost:8091 and localhost:8092 with pre-agreed expected versions (v1).</span>
+          </div>
+          <div class="btn-row">
+            <button id="btn-judge-tour" type="button" class="btn-outline">▶ Guided Judge Tour (4 Steps)</button>
+            <button id="btn-query-live" type="button" class="btn-primary">Query Live Providers</button>
+            <button id="btn-exit-replay" type="button" class="btn-outline" hidden>Exit Replay → Live Query</button>
+          </div>
+        </div>
+
+        <!-- Inline Guided Judge Tour Banner -->
+        <div id="tour-banner" class="tour-banner" hidden>
+          <div class="tour-copy">
+            <span id="tour-step-badge" class="mode-badge mode-replay">STEP 1 / 4</span>
+            <strong id="tour-step-title"></strong>
+            <p id="tour-step-desc" class="muted small"></p>
+          </div>
+          <div class="btn-row">
+            <button id="tour-prev" type="button" class="btn-outline">← Prev</button>
+            <button id="tour-next" type="button" class="btn-primary">Next Step →</button>
+            <button id="tour-close" type="button" class="btn-outline">Close Tour</button>
+          </div>
+        </div>
+
+        <!-- Big Unmistakable Live Verdict Banner -->
+        <div id="verdict-banner" class="verdict-banner state-infeasible" role="status" aria-live="polite">
+          <div class="verdict-left">
+            <div class="verdict-kicker" id="verdict-kicker">JOINT COMMITMENT AUDIT</div>
+            <div class="verdict-title" id="verdict-title">QUERYING PROVIDERS…</div>
+            <p class="verdict-subtitle" id="verdict-subtitle">Initializing cross-origin provider bridges…</p>
+          </div>
+          <div class="verdict-right">
+            <div id="verifier-seal" class="verifier-seal seal-pass">
+              <span class="seal-label">SOLVER-INDEPENDENT VERIFIER</span>
+              <strong id="verifier-seal-text">CHECKING…</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main 3-Column Interactive Paradox & Proof Stage -->
+      <section id="paradox" class="stage-grid">
+        <!-- Column 1: Lab Jobs & Individual Green Lights -->
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>1. Individual Inquiries</h2>
+              <p class="muted">Window <code>2027-01-15T14:00Z/2h</code> · 1 exclusive GPU per job</p>
+            </div>
+          </div>
+          <div id="jobs-list" class="jobs-list"></div>
+          <div class="card-actions">
+            <button id="toggle-job4-btn" type="button" class="btn-outline">+ Add 4th Job (Smoke Test)</button>
+            <button id="reset-demo-btn" type="button" class="btn-outline">Reset Constraints</button>
+          </div>
+          <details id="custom-job-drawer" class="custom-job-drawer">
+            <summary>+ Add Custom GPU Job</summary>
+            <form id="custom-job-form" class="custom-job-form">
+              <label>Job label <input id="cj-label" type="text" maxlength="32" placeholder="e.g. Diffusion Eval" required></label>
+              <div class="cj-row">
+                <label>Min VRAM
+                  <select id="cj-vram">
+                    <option value="80">80 GB</option>
+                    <option value="48" selected>48 GB</option>
+                  </select>
+                </label>
+                <label>Interconnect
+                  <select id="cj-link">
+                    <option value="nvlink">nvlink</option>
+                    <option value="pcie">pcie</option>
+                    <option value="any" selected>any</option>
+                  </select>
+                </label>
+              </div>
+              <button id="cj-submit" type="submit" class="btn-primary">Add Job &amp; Re-Verify</button>
+            </form>
+          </details>
+        </article>
+
+        <!-- Column 2: Interactive Bipartite Commitment Graph & Hall Witness -->
+        <article class="card card-graph">
+          <div class="card-head">
+            <div>
+              <h2>2. Joint Commitment Graph</h2>
+              <p id="graph-hint" class="muted">In Live mode, toggle GPUs or faults on the Aurora/Boreal provider pages and click Query Live Providers. In Offline Replay mode, click a GPU slot node to simulate drops.</p>
+            </div>
+            <span id="graph-metric-pill" class="mono-pill">—</span>
+          </div>
+          <div id="bipartite-canvas" class="bipartite-canvas" aria-label="Bipartite commitment graph of lab jobs and opaque GPU slots"></div>
+          <div id="witness-callout" class="witness-callout"></div>
+        </article>
+
+        <!-- Column 3: Solver-Independent Verifier Audit Checklist -->
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>3. Independent Verifier</h2>
+              <p class="muted">Rebuilds edges from raw checksummed snapshots without importing <code>matcher.mjs</code>.</p>
+            </div>
+          </div>
+          <ul id="verifier-checks" class="check-list"></ul>
+          <div class="redteam-box">
+            <div class="redteam-title">Adversarial Verifier Self-Test</div>
+            <p class="muted small">Inject a forged <code>FEASIBLE</code> claim (assigning multiple jobs to one GPU) directly into <code>verifier.mjs</code> to prove it rejects invalid claims.</p>
+            <button id="forge-proof-btn" type="button" class="btn-danger">Forge Fake "Feasible" Proof</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Offline Replayable Scenarios & Fault Counterexamples -->
+      <section id="scenarios" class="card">
+        <div class="card-head">
+          <div>
+            <h2>Offline Replay Lab (4 Demo Flows + 6 Fail-Closed Faults)</h2>
+            <p class="muted">Explicitly switches to local deterministic fixtures from <code>commitment-core/fixtures.mjs</code> (core test suite covers all 10 faults). Never silently falls back from Live mode.</p>
+          </div>
+        </div>
+        <div id="scenario-buttons" class="scenario-grid"></div>
+      </section>
+
+      <!-- Self-Contained Exportable Proof Bundle & Honest Limits -->
+      <section id="evidence" class="evidence-grid">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Self-Contained Replayable Proof Bundle</h2>
+              <p class="muted">Includes full normalized <code>input</code> (jobs, providerSnapshots, expectedVersions, nowIso) plus <code>claimedResult</code> so any third party can re-run <code>verifyCommitmentResult()</code> without trusting this page.</p>
+            </div>
+            <div class="btn-row">
+              <a class="btn-outline" href="verify.html" style="text-decoration:none;display:inline-flex;align-items:center;">Open Standalone Verifier ↗</a>
+              <button id="copy-bundle-btn" type="button" class="btn-outline">Copy JSON</button>
+              <button id="download-bundle-btn" type="button" class="btn-outline">Download Proof</button>
+            </div>
+          </div>
+          <pre id="proof-json" class="code-box"></pre>
+        </article>
+
+        <article class="card">
+          <h2>Explicit Trust &amp; Guarantee Boundaries</h2>
+          <ul class="limits-list">
+            <li><strong>Deterministic math, not LLM guesswork:</strong> The LLM handles natural-language constraints and partner coordination; matching, Hall witness extraction, and verification run deterministically in JavaScript.</li>
+            <li><strong>Fail-closed on partial truth:</strong> Missing fields, version skew, expired TTL, timeouts, revoked auth, checksum mismatches, request-binding mismatches, or <code>complete: false</code> emit <code>CANNOT_CONFIRM</code> and block simulated dispatch.</li>
+            <li><strong>Verifier scope:</strong> <code>verifier.mjs</code> is independent of <code>matcher.mjs</code> (it shares <code>schema.mjs</code> input validation). It verifies matching feasibility, Hall neighborhoods, and Kőnig vertex covers of size equal to the maximum matching; it does not independently certify global minimum-churn optimality.</li>
+            <li><strong>Checksum &amp; clock honesty:</strong> Canonical SHA-256 checksums are unkeyed—they detect tampering and bind replays against declared timestamps on a fixed demo clock, but do not authenticate a provider against simultaneous payload+checksum replacement or lock real inventory before booking.</li>
+            <li><strong>Hall witness scope:</strong> A verified Hall witness proves <code>|S| &gt; |N(S)|</code> for the audited snapshots and is compact, not claimed to be globally unique-minimal.</li>
+            <li><strong>Synthetic prototype:</strong> All provider pools, opaque slot tokens, and batch dispatches are synthetic static demo data; zero real GPUs are booked or charged.</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- Official Open Agentic Web Browser Runtime Section -->
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Open Agentic Web Multi-Agent Assistant</h2>
+        <p class="muted">
+          Runs natively in your browser via the official Open Agentic Web reference runtime. Connects to
+          <strong>Aurora GPU Pod</strong> (<code>localhost:8091/aurora_pod</code>) and
+          <strong>Boreal Compute Grid</strong> (<code>localhost:8092/boreal_grid</code>) only after you approve each browser consent card.
+          Uses Bring Your Own Key (BYOK) — your key is sent only to your selected LLM router (never to partner sites).
+        </p>
+        <p id="assistant-status" role="status">Connecting Open Agentic Web assistant…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Three Green Lights, Two GPUs · Open Agentic Web Reusable Prototype · Local Verification Sandbox (Synthetic Data Only)
+    </footer>
+  </body>
+</html>

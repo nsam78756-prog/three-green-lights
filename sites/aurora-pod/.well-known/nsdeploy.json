@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "aurora_pod",
+      "front_man": "aurora_pod_assistant",
+      "aliases": [
+        "aurora_pod",
+        "aurora_pod_assistant"
+      ],
+      "url": "aurora_pod"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

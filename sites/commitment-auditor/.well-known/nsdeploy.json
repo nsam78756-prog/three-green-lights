@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "commitment_auditor",
+      "front_man": "commitment_auditor_assistant",
+      "aliases": [
+        "commitment_auditor",
+        "commitment_auditor_assistant"
+      ],
+      "url": "commitment_auditor"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

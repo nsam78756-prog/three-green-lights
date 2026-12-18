@@ -120,6 +120,12 @@ for (const site of SITES) {
     const filePath = path.join(site.dst, rel);
     let content = await readFile(filePath, "utf8");
     content = rewriteGeneral(content);
+    if (site.isAuditor && rel.endsWith(".hocon")) {
+      const repoToolPrefix = repo.replace(/[^a-zA-Z0-9]+/g, "_");
+      content = content
+        .replaceAll("call aurora_pod (Aurora GPU Pod)", `call ${repoToolPrefix}_aurora_pod_aurora_pod (Aurora GPU Pod)`)
+        .replaceAll("and/or boreal_grid (Boreal Compute Grid)", `and/or ${repoToolPrefix}_boreal_grid_boreal_grid (Boreal Compute Grid)`);
+    }
     await writeFile(filePath, content, "utf8");
   }
 

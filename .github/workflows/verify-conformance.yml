@@ -1,0 +1,42 @@
+name: Verify Core & Official Open Agentic Web HTTPS Conformance
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test-and-conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run commitment-core unit, CLI, brute-force, and fuzz tests (28 tests)
+        run: node --test packages/commitment-core/tests/*.test.mjs
+
+      - name: Checkout official cognizant-ai-labs/agentic-web conformance checker
+        run: git clone --depth 1 https://github.com/cognizant-ai-labs/agentic-web.git /tmp/agentic-web
+
+      - name: Official cross-origin partner checks on live public HTTPS
+        run: |
+          node /tmp/agentic-web/skills/agentify-website/scripts/check_partner.mjs \
+            https://nsam78756-prog.github.io/three-green-lights/aurora-pod/aurora_pod \
+            --origin https://caller.example
+          node /tmp/agentic-web/skills/agentify-website/scripts/check_partner.mjs \
+            https://nsam78756-prog.github.io/three-green-lights/boreal-grid/boreal_grid \
+            --origin https://caller.example
+
+      - name: Official Stage 1 Conformance Check on live public HTTPS (scripted-only)
+        run: |
+          node /tmp/agentic-web/conformance/check_site.mjs \
+            https://nsam78756-prog.github.io/three-green-lights/ --scripted-only
+          node /tmp/agentic-web/conformance/check_site.mjs \
+            https://nsam78756-prog.github.io/three-green-lights/aurora-pod/ --scripted-only
+          node /tmp/agentic-web/conformance/check_site.mjs \
+            https://nsam78756-prog.github.io/three-green-lights/boreal-grid/ --scripted-only

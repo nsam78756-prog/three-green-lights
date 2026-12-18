@@ -149,6 +149,7 @@ h2 { margin: 0 0 4px; font-size: 1.12rem; letter-spacing: -.01em; }
 }
 .mode-live { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-line); }
 .mode-replay { background: #eff6ff; color: var(--brand-accent); border: 1px solid #bfdbfe; }
+.tour-banner[hidden], .btn-outline[hidden] { display: none; }
 .tour-banner {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
   padding: 14px 18px; border-radius: 12px; border: 1.5px solid #93c5fd;

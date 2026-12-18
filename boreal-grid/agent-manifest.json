@@ -1,0 +1,78 @@
+{
+  "brand": "Boreal Compute Grid",
+  "networks": [
+    {
+      "name": "boreal_grid",
+      "front_man": "boreal_grid_assistant",
+      "hocon": "./boreal_grid.network.json",
+      "description": "Independent GPU compute provider exposing minimal-disclosure, versioned slot commitment snapshots for the Open Agentic Web.",
+      "tags": [
+        "agentified-website",
+        "gpu-provider",
+        "verifiable-commitments"
+      ],
+      "sample_queries": [
+        "Which opaque GPU slot tokens can Boreal Grid offer for window 2027-01-15T14:00Z/2h?",
+        "What is Boreal Grid's current snapshot version, authorization state, and completeness flag?",
+        "Which candidate slot tokens qualify for 48 GB workloads?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Exposes read-only minimal-disclosure slot snapshots to authorized callers; never shares physical hostnames or internal pricing."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "boreal_grid",
+    "front_man": "boreal_grid_assistant",
+    "available": false,
+    "reason": "Static Open Agentic Web site; browser runtime and origin-checked action bridge handle calls."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "boreal_grid",
+        "front_man": "boreal_grid_assistant",
+        "aliases": [
+          "boreal_grid",
+          "boreal_grid_assistant"
+        ],
+        "url": "boreal_grid"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "query_slot_commitments",
+      "get_provider_status",
+      "lock_demo_hold"
+    ]
+  }
+}

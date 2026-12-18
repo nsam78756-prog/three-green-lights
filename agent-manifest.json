@@ -1,0 +1,84 @@
+{
+  "brand": "Three Green Lights, Two GPUs",
+  "networks": [
+    {
+      "name": "commitment_auditor",
+      "front_man": "commitment_auditor_assistant",
+      "hocon": "./commitment_auditor.network.json",
+      "description": "Verifiable cross-site resource commitment auditor for the Open Agentic Web: catches hidden GPU conflicts across independent providers with browser-native bipartite matching, Hall conflict witnesses, and an independent verifier.",
+      "tags": [
+        "agentified-website",
+        "verifiable-commitments",
+        "multi-agent",
+        "open-agentic-web"
+      ],
+      "sample_queries": [
+        "Audit whether Vision Eval, RLHF Rollout, and Kernel Bench can run simultaneously.",
+        "Why did three green lights fail joint verification?",
+        "Relax Kernel Bench to allow PCIe and re-verify the joint commitment.",
+        "Query Aurora GPU Pod and Boreal Compute Grid for their live snapshots."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://nsam78756-prog.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts only the declared independent compute providers (Aurora GPU Pod and Boreal Compute Grid) after visitor consent, plus local browser-native verification actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "commitment_auditor",
+    "front_man": "commitment_auditor_assistant",
+    "available": false,
+    "reason": "Static Open Agentic Web showcase; all matching, Hall witness extraction, and independent verification execute natively in the browser."
+  },
+  "theme": {
+    "primary": "#0f172a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "commitment_auditor",
+        "front_man": "commitment_auditor_assistant",
+        "aliases": [
+          "commitment_auditor",
+          "commitment_auditor_assistant"
+        ],
+        "url": "commitment_auditor"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_audit_state",
+      "run_joint_audit",
+      "apply_relaxation",
+      "inject_demo_scenario",
+      "propose_batch_dispatch"
+    ]
+  }
+}

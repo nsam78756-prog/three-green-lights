@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "boreal_grid",
+      "front_man": "boreal_grid_assistant",
+      "aliases": [
+        "boreal_grid",
+        "boreal_grid_assistant"
+      ],
+      "url": "boreal_grid"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

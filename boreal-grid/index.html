@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Boreal Compute Grid: independent Open Agentic Website publishing minimal-disclosure, digest-signed GPU slot commitment snapshots.">
+    <title>Boreal Compute Grid · Open Agentic Provider Beta</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">Boreal <span>Compute Grid</span></a>
+      <nav aria-label="Provider navigation">
+        <a href="#inventory">Pool &amp; Faults</a>
+        <a href="#snapshot">Signed Snapshot</a>
+        <a href="https://nsam78756-prog.github.io/three-green-lights/">Auditor Hub ↗</a>
+        <a href="#assistant">Ask Provider</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Provider Beta · Origin nsam78756-prog.github.io/three-green-lights/boreal-grid · Minimal-Disclosure Agentic Site</p>
+        <h1>Boreal Compute Grid</h1>
+        <p class="lead">Second independent compute provider for window <code>2027-01-15T14:00Z/2h</code>. Returns only opaque per-provider slot tokens, version stamps, completeness flags, and canonical SHA-256 checksums — no hostnames or pricing fields in the wire schema.</p>
+        <div class="hero-bar">
+          <span id="provider-health-pill" class="pill pill-ok">AUTHORIZED · v1 · COMPLETE</span>
+          <button id="reset-provider" type="button" class="btn-secondary">Reset Clean State</button>
+        </div>
+      </section>
+
+      <section id="inventory" class="panel-grid">
+        <div class="panel">
+          <h2>Local GPU Pool (Opaque Export Only)</h2>
+          <p class="muted">Changes save to this origin's local storage and are immediately visible to authorized cross-origin callers over the Open Agentic Web action bridge.</p>
+          <div id="slot-list" class="slot-grid"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Adversarial Fault Injection</h2>
+          <p class="muted">Toggle any provider fault below to test fail-closed behavior (<code>CANNOT_CONFIRM</code>) in the Joint Commitment Auditor.</p>
+          <div class="fault-list">
+            <label><input type="checkbox" id="fault-auth"> Revoke caller authorization (<code>auth_status: "revoked"</code>)</label>
+            <label><input type="checkbox" id="fault-incomplete"> Truncate candidate list (<code>complete: false</code>)</label>
+            <label><input type="checkbox" id="fault-version"> Bump snapshot version to <code>v2</code> (version skew)</label>
+            <label><input type="checkbox" id="fault-tamper"> Corrupt integrity digest (tamper detection)</label>
+            <label><input type="checkbox" id="fault-expired"> Expire snapshot TTL (stale timestamp)</label>
+            <label><input type="checkbox" id="fault-timeout"> Simulate provider timeout (<code>timed_out: true</code>)</label>
+          </div>
+        </div>
+      </section>
+
+      <section id="snapshot" class="panel">
+        <h2>Live Minimal-Disclosure Commitment Snapshot</h2>
+        <p class="muted">Exact checksummed JSON payload emitted by <code>website_query_slot_commitments</code> for the 3 default lab jobs.</p>
+        <pre id="snapshot-preview" class="code-box"></pre>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Boreal Compute Grid Agent</h2>
+        <p class="muted">Runs natively in your browser via the Open Agentic Web reference runtime (BYOK — your API key never leaves your browser or reaches this provider).</p>
+        <p id="assistant-status" role="status">Connecting Boreal Compute Grid agent…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+    <footer>Boreal Compute Grid · Independent Provider Site · Part of Three Green Lights, Two GPUs (Open Agentic Web)</footer>
+  </body>
+</html>

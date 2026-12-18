@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "boreal_grid"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

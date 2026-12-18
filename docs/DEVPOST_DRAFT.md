@@ -8,6 +8,7 @@
 - **Partner Site 1 — Aurora GPU Pod**: `https://nsam78756-prog.github.io/three-green-lights/aurora-pod/`
 - **Partner Site 2 — Boreal Compute Grid**: `https://nsam78756-prog.github.io/three-green-lights/boreal-grid/`
 - **Public GitHub Repository (MIT License)**: `https://github.com/nsam78756-prog/three-green-lights`
+- **Public HTTPS Official Conformance CI Run (PASS)**: `https://github.com/nsam78756-prog/three-green-lights/actions/runs/50366442701`
 - **Devpost Gallery Screenshots**: `docs/screenshots/01-paradox-hall-witness.png`, `02-relaxed-feasible.png`, `03-live-remote-revoke.png`, `04-standalone-verifier-tamper.png`
 
 ## Project Title

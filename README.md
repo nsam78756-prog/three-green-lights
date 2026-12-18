@@ -7,6 +7,9 @@
 - **Provider Alpha — Aurora GPU Pod**: https://nsam78756-prog.github.io/three-green-lights/aurora-pod/
 - **Provider Beta — Boreal Compute Grid**: https://nsam78756-prog.github.io/three-green-lights/boreal-grid/
 - **Source Repository (MIT License)**: https://github.com/nsam78756-prog/three-green-lights
+- **Public HTTPS Conformance CI (GitHub Actions)**: https://github.com/nsam78756-prog/three-green-lights/actions/runs/50366442701
+
+![Three Green Lights, Two GPUs — Live HTTPS Hall Conflict Witness](docs/screenshots/01-paradox-hall-witness.png)
 
 Ask two independent GPU provider Agentic Websites one job at a time and every lab job can return a **green light**. Run a joint commitment audit and a browser-native bipartite matcher + **Hall conflict witness** + **dual Kőnig vertex cover** + **solver-independent verifier** proves that all three jobs share only two distinct GPUs—using minimal-disclosure opaque slot tokens in the wire schema (no hostnames or pricing fields).
 

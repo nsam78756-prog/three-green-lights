@@ -40,3 +40,4 @@ In multi-job GPU scheduling (such as AWS EC2 Capacity Blocks and Kubernetes Kueu
 - Unkeyed canonical SHA-256 checksums detect tampering and bind replays against declared timestamps on a fixed demo clock; they do not authenticate a remote provider against simultaneous payload+checksum replacement or lock inventory prior to explicit booking.
 - Hall witnesses are compact proofs of `|S| > |N(S)|` on the audited snapshots, not claimed to be globally unique-minimal; `verifier.mjs` does not independently certify global minimum-churn optimality.
 - All pools, slot tokens, and batch dispatches are synthetic static demo data.
+- On GitHub Pages, the three sites run under separate subpaths on `nsam78756-prog.github.io` (with CORS `*` verified for external callers); `scripts/serve-all.mjs` and `scripts/build-deploy.mjs` support full multi-origin subdomain deployments with identical code.

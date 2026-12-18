@@ -831,12 +831,16 @@ function renderModeBar() {
   if (!badge || !detail) return;
 
   if (state.mode === "live") {
+    const isCrossOrigin =
+      typeof window !== "undefined" &&
+      LIVE_PROVIDERS.some((p) => p.origin !== window.location.origin);
     badge.className = "mode-badge mode-live";
-    badge.textContent = "LIVE CROSS-ORIGIN PROVIDERS";
-    detail.textContent = `Live request-bound query to localhost:8091 (aurora-pod) & localhost:8092 (boreal-grid) · expected v1 · digest ${state.lastRequestDigest ? state.lastRequestDigest.slice(0, 12) + "…" : "pending"}`;
+    badge.textContent = isCrossOrigin ? "LIVE CROSS-ORIGIN PROVIDERS" : "LIVE PROVIDER BRIDGES";
+    const topologyLabel = isCrossOrigin ? "Live cross-origin" : "Live subpath-bridge";
+    detail.textContent = `${topologyLabel} request-bound query to localhost:8091 (aurora-pod) & localhost:8092 (boreal-grid) · expected v1 · digest ${state.lastRequestDigest ? state.lastRequestDigest.slice(0, 12) + "…" : "pending"}`;
     if (exitBtn) exitBtn.hidden = true;
     if (graphHint) {
-      graphHint.textContent = "Live mode: toggle GPUs or faults on the Aurora/Boreal tabs, then click Query Live Providers to verify real cross-origin state.";
+      graphHint.textContent = "Live mode: toggle GPUs or faults on the Aurora/Boreal tabs, then click Query Live Providers to verify live provider state.";
     }
   } else {
     badge.className = "mode-badge mode-replay";

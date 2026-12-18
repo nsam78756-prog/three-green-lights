@@ -151,7 +151,7 @@ try {
   await cdp.send("Page.navigate", { url: AUDITOR_URL });
   await waitForCondition(cdp, `Boolean(document.querySelector('#btn-query-live')) && Boolean(document.querySelector('#ns-msgs'))`);
   await cdp.eval(`document.querySelector('#btn-query-live').click()`);
-  await waitForCondition(cdp, `document.querySelector('#mode-badge')?.textContent === 'LIVE CROSS-ORIGIN PROVIDERS' && document.querySelector('#verdict-title')?.textContent?.includes('JOINTLY INFEASIBLE')`);
+  await waitForCondition(cdp, `document.querySelector('#mode-badge')?.textContent?.startsWith('LIVE ') && document.querySelector('#verdict-title')?.textContent?.includes('JOINTLY INFEASIBLE')`);
   await waitForCondition(cdp, `document.querySelector('#peer-aurora')?.classList.contains('online') && document.querySelector('#peer-boreal')?.classList.contains('online')`);
   await snap(cdp, "01-paradox-hall-witness.png");
 
